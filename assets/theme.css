@@ -21,6 +21,10 @@
 #meeme-translation .mt-head.mm-tool-heading{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;height:81px;min-height:81px;flex-shrink:0;padding:14px 16px;border-bottom:1px solid #413055;background:#170f25}
 #meeme-translation .mm-tool-heading .mt-heading{width:100%;min-width:0}
 #meeme-translation .mm-tool-brand{display:flex;align-items:center;gap:13px;min-width:0}
+@media(max-width:375px){
+  #meeme-translation .mt-head.mm-tool-heading{gap:8px;padding-inline:12px}
+  #meeme-translation .mm-tool-brand{gap:9px}
+}
 #meeme-translation .mm-tool-brand img{display:block;width:52px;height:52px;flex:0 0 52px;object-fit:contain}
 #meeme-translation .mm-tool-titles{min-width:0}
 #meeme-translation .mm-tool-brand strong{display:block;font:700 18px/1.55 system-ui;color:#f1eaff;letter-spacing:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

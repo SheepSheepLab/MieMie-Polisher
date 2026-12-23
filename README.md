@@ -1,6 +1,14 @@
 # MieMie Polisher · 咩咩润色工具
 
-> **1.6.0** 支持 Hub 0.9.0 的 Extension API2，机器包沿用 Package v1。正式安装包见 [GitHub Release](https://github.com/SheepSheepLab/MieMie-Polisher/releases/tag/v1.6.0)，运行与安装的独立验证见 [Hub API2 接入说明](docs/HUB-API2.md)。
+**源码版本 `1.6.1`** · [最新正式版](https://github.com/SheepSheepLab/MieMie-Polisher/releases/latest) · [下载与更新日志](https://github.com/SheepSheepLab/MieMie-Polisher/releases) · [反馈问题](https://github.com/SheepSheepLab/MieMie-Polisher/issues)
+
+> **独立版已弃用。** 本仓保留「润色工具」独立版的源码、历史发行和使用说明。后续功能由[咩咩预设管理](https://github.com/SheepSheepLab/MieMie-Preset-Manager)内置的「润色工具」接续。使用内置版前，请先停用旧独立脚本并刷新酒馆，避免重复处理同一条消息。
+
+点击面板标题或左上角图标，打开「关于与许可」。版本、[贡献者与致谢](AUTHORS.md)、开源许可证、品牌与素材、第三方声明均可离线查看。
+
+### 独立版兼容记录
+
+> **1.6.0** 支持 Hub 0.9.0 的 Extension API2，机器包沿用 Package v1。该版本安装包见 [GitHub Release](https://github.com/SheepSheepLab/MieMie-Polisher/releases/tag/v1.6.0)，运行与安装的独立验证见 [Hub API2 接入说明](docs/HUB-API2.md)。
 
 宿主适配范围为原版 SillyTavern 1.14 至 1.19。验收使用各系列的官方标签与酒馆助手 4.11.3。
 
@@ -8,7 +16,7 @@
 
 咩咩润色工具属于由 SheepSheep 发起和创建的咩咩（MieMie）开源软件与社区生态。SheepSheep 是生态 Founder / 创始人；SheepSheepLab 是官方 GitHub 开发、维护与发布命名空间，本项目通过该命名空间维护和发布，并欢迎社区贡献者共同参与。
 
-MieMie Hub 的原生 Extension，当前版本为 **1.6.0**，此前正式版本为 **1.5.0**，永久 ID **`miemie.polisher`**。完整保留翻译／润色、原 UI、提示词库、API／模型配置、术语、标签保护、备份恢复、发送原文及调试能力。
+MieMie Hub 的原生 Extension，收尾版本为 **1.6.1**，此前正式版本包括 **1.6.0** 和 **1.5.0**，永久 ID **`miemie.polisher`**。完整保留翻译／润色、原 UI、提示词库、API／模型配置、术语、标签保护、备份恢复、发送原文及调试能力。
 
 本项目可在酒馆助手中独立运行，也可通过可选 Launcher 协议接入 Hub。1.2.0 候选版完善独立悬浮球与 Hub 快捷入口，使用同一套原生打开/收起体验；Hub 出现或消失时自动切换，保持一个业务实例。原翻译／润色业务与数据结构不变。以上 1.2.0 阶段描述保留原范围；本分支 2026-10-20 的真实桌面 ST／Safari 证据与物理移动 Pending 见 [Testing](docs/TESTING.md#api2-pre-main2026-10-20)。构建及测试不依赖 Hub 源码或另一个项目目录。
 
@@ -37,8 +45,8 @@ npm test
 生成：
 
 ```text
-build/咩咩润色工具-Extension-1.6.0.json
-build/MieMie-Polisher-Extension-1.6.0.json
+build/咩咩润色工具-Extension-1.6.1.json
+build/MieMie-Polisher-Extension-1.6.1.json
 build/MieMie-Extension-update.json
 build/manifest.json
 build/miemie-polisher.js
@@ -46,7 +54,7 @@ build/miemie-polisher.js
 
 前者用于酒馆助手导入，`manifest.json` 是声明副本，JavaScript 文件用于检查。`build/`、`node_modules/`、`test-results/` 均忽略，不是基础构建必须提交的文件。
 
-版本由本项目 `package.json` 与根目录 `manifest.json` 共同声明；更新时二者必须一致，构建会检查。所有新的官方版本必须使用无前导零的 `MAJOR.MINOR.PATCH`，详见 [版本规范](docs/VERSIONING.md)。Hub 版本不参与决定 Polisher 版本；本分支仅依赖 Extension API2，已发布 1.2.1 的 API1 记录保持原版本范围。正式附件 `MieMie-Polisher-Extension-1.6.0.json` 与本地中文文件名的产物内容相同。
+版本由本项目 `package.json` 与根目录 `manifest.json` 共同声明；更新时二者必须一致，构建会检查。所有新的官方版本必须使用无前导零的 `MAJOR.MINOR.PATCH`，详见 [版本规范](docs/VERSIONING.md)。Hub 版本不参与决定 Polisher 版本；本分支仅依赖 Extension API2，已发布 1.2.1 的 API1 记录保持原版本范围。构建产物 `MieMie-Polisher-Extension-1.6.1.json` 与本地中文文件名的产物内容相同。
 
 ## 目录职责
 
@@ -79,9 +87,11 @@ Polisher 不包含 Registry、Catalog 或自己的在线下载器；包安装和
 
 ## 授权与来源
 
-Copyright © 2026 SheepSheep。社区贡献者（Community Contributors）保留各自的贡献者身份；除另有说明，贡献内容的版权归相应贡献者所有。
+Copyright © 2026 SheepSheep（限其依法享有相应权利的原创贡献）。社区贡献者（Community Contributors）保留各自的贡献者身份；除另有说明，贡献内容的版权归相应贡献者所有。
 
-本项目的软件代码采用 **GNU General Public License v3.0 or later**（SPDX：`GPL-3.0-or-later`）。你可以按照 GNU 通用公共许可证第 3 版，或自行选择自由软件基金会发布的任何后续版本，使用、研究、修改、再分发及商业使用软件。软件不提供任何担保，具体权利与义务见 [LICENSE](LICENSE)。
+本项目的软件代码采用 **GNU General Public License v3.0 or later**（SPDX：`GPL-3.0-or-later`）。你可以按照 GNU 通用公共许可证第 3 版，或自行选择自由软件基金会发布的任何后续版本，使用、研究、修改、再分发及商业使用软件。在适用法律允许的范围内，除另有明确约定外，本软件不提供任何担保。具体权利与义务见 [LICENSE](LICENSE)。
+
+分发受 GPL 覆盖的软件时，须随附许可副本，并保留适用的版权、许可及无担保声明。分发修改版本时，须显著标明修改事实及相关日期，并按照 GPL 的要求提供对应源码及必要的构建材料。详见[署名与分发](ATTRIBUTION.md)与[项目源码](https://github.com/SheepSheepLab/MieMie-Polisher)。
 
 该授权包括本项目的 JavaScript、CSS、HTML、Manifest、软件配置、构建脚本、测试、历史代码测试基线及内置业务提示词（包括 `WUXIA_EXAMPLE`）。`LICENSE` 是[GNU 官方 GPLv3 完整文本](https://www.gnu.org/licenses/gpl-3.0.txt)的原样副本；“or later”的选择由本声明及包元数据明确，不修改许可证正文。
 
